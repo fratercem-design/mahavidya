@@ -1,26 +1,75 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-mystic-dark: #050510;
+  --color-mystic-deep: #0A0A1A;
+  --color-mystic-void: #0D0D2B;
+  --color-mystic-card: #111128;
+  --color-mystic-border: #1E1E4A;
+  --color-emerald: #00C853;
+  --color-emerald-dark: #008B3A;
+  --color-emerald-glow: rgba(0, 200, 83, 0.3);
+  --color-gold: #FFD700;
+  --color-gold-dark: #B8960F;
+  --color-gold-glow: rgba(255, 215, 0, 0.3);
+  --color-crimson: #DC2626;
+  --color-crimson-dark: #991B1B;
+  --color-crimson-glow: rgba(220, 38, 38, 0.3);
+  --color-obsidian: #1A1A2E;
+  --color-text-primary: #E8E8F0;
+  --color-text-secondary: #8888AA;
+  --color-text-muted: #55557A;
+  --font-sans: 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Cascadia Code', 'Fira Code', monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #1E1E4A #050510;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-mystic-dark);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
 }
+
+::selection {
+  background: rgba(0, 200, 83, 0.3);
+  color: #FFFFFF;
+}
+
+@keyframes smoke {
+  0%, 100% { opacity: 0.3; transform: translateY(0) scale(1); }
+  50% { opacity: 0.6; transform: translateY(-10px) scale(1.05); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 200, 83, 0.1); }
+  50% { box-shadow: 0 0 40px rgba(0, 200, 83, 0.3); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes sigil-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes text-flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.7; }
+  94% { opacity: 1; }
+  96% { opacity: 0.9; }
+  97% { opacity: 1; }
+}
+
+.animate-smoke { animation: smoke 6s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+.animate-float { animation: float 4s ease-in-out infinite; }
+.animate-sigil { animation: sigil-rotate 20s linear infinite; }
+.animate-flicker { animation: text-flicker 5s infinite; }
